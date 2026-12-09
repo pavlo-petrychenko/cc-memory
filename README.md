@@ -4,6 +4,37 @@ Persistent, layered, **per-workspace** memory for Claude Code and pi — plain
 markdown vaults, a derived SQLite FTS5 index, five hooks and five skills.
 Local-first: no vector DB, no cloud, no remote, no background process.
 
+## Screenshots
+
+**The link graph shows how the notes of each feature connect, and where features depend on each other.**
+
+![The link graph shows how the notes of each feature connect, and where features depend on each other.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/graph-dark.png)
+
+**The graph in the light theme.**
+
+![The graph in the light theme.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/graph-light.png)
+
+**Each note renders with its type, importance and tags, and with its typed links and backlinks beside it.**
+
+![Each note renders with its type, importance and tags, and with its typed links and backlinks beside it.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/note-dark.png)
+
+**The note view in the light theme.**
+
+![The note view in the light theme.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/note-light.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**⌘K search ranks titles and tags above body text.**
+
+![⌘K search ranks titles and tags above body text.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/search-dark.png)
+
+**The worklog shows the pinned STATE.md first, then the dated journal entries, newest first.**
+
+![The worklog shows the pinned STATE.md first, then the dated journal entries, newest first.](https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/docs/screenshots/worklog-dark.png)
+
+</details>
+
 ## Install
 
 Requires [Bun](https://bun.com) and git. One command:
