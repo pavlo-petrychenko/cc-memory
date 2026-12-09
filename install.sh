@@ -54,6 +54,12 @@ SELF="${BASH_SOURCE[0]:-}"
 HERE=""
 if [ -n "$SELF" ] && [ -f "$SELF" ]; then HERE="$(cd "$(dirname "$SELF")" && pwd)"; fi
 if [ -z "$HERE" ] || [ ! -f "$HERE/package.json" ] || [ ! -d "$HERE/src" ]; then
+  if [ "$UNINSTALL" = 1 ]; then
+    # Uninstall uses the clone that is already installed; it never fetches or switches ref.
+    [ -f "$DEST/install.sh" ] || die "nothing to uninstall: $DEST is not installed"
+    if [ "$DRY" = 1 ]; then exec bash "$DEST/install.sh" --uninstall --dry-run; fi
+    exec bash "$DEST/install.sh" --uninstall
+  fi
   command -v git >/dev/null 2>&1 || die "git is required"
   if [ -d "$DEST/.git" ]; then
     ACTION="update $DEST"
