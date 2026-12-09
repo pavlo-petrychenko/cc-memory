@@ -37,7 +37,7 @@ bun run lint / fmt:check   # baseline passes (no new lint errors)
 
 | Image | File | Description | Size |
 |-------|------|-------------|------|
-| Dark empty | `baseline-dark.png` | Explorer `155 notes`, top bar `◈ mate — ~/Documents/Acme Vault`, center `No note open`, right dock `No outgoing/backlinks`, status `155 notes · index 15h ago` | 92K |
+| Dark empty | `baseline-dark.png` | Explorer `155 notes`, top bar `◈ acme — ~/Documents/Acme Vault`, center `No note open`, right dock `No outgoing/backlinks`, status `155 notes · index 15h ago` | 92K |
 | Light empty | `baseline-light.png` | Same content, `data-theme=light` (`#F2F2F3 / #FFFFFF` panels, same violet accent) | 92K |
 | Palette | `baseline-palette.png` | `⌘K` overlay: `Search notes…`, filters `type:spec tag:auth feature:auth`, `Results · 0`, tips `tag:jwt type:spec` | 99K |
 | Note open | `baseline-note.png` | Click `Project B meeting notes.md` → breadcrumb `— / Project B meeting notes`, `TYPE NOTE`, body markdown with bullet list, Explorer highlight violet | 206K |
