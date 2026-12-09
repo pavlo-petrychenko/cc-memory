@@ -68,7 +68,7 @@ Flags:
 
 Pass flags through the pipe with `bash -s -- --dry-run`. A checkout works too: `./install.sh`.
 
-Register more workspaces later (the installer seeds one example; edit or replace it):
+Register workspaces later (the installer seeds a registry with no workspace; the format is in it as comments):
 
 ```sh
 memory workspace add acme --match ~/code/acme --kb "~/Documents/Acme Vault"

@@ -8,7 +8,9 @@ import { EXAMPLE_REGISTRY_RELATIVE_PATH } from "@/modules/installation/steps/see
 import type { SeedRegistryOutcome } from "@/modules/installation/steps/seed/seed.typedefs.ts";
 
 /** Seeds `registry.toml` from `registry.example.toml` IF one doesn't already
- * exist — never overwrites a real registry. */
+ * exist — never overwrites a real registry. The example holds no active
+ * workspace (its blocks are comments), so a fresh install has none to clash
+ * with the first `memory workspace add`. */
 export class SeedService extends Service {
   private readonly fs: FileSystem;
 
@@ -32,7 +34,7 @@ export class SeedService extends Service {
     await this.fs.writeFile(targetRegistryPath, content);
     return {
       seeded: true,
-      actionLine: `seeded registry -> ${targetRegistryPath} (edit paths / run \`memory workspace add\`)`,
+      actionLine: `seeded registry -> ${targetRegistryPath} (no workspace yet: run \`memory workspace add\`)`,
     };
   }
 }

@@ -1,14 +1,17 @@
-# cc-memory workspace registry — EXAMPLE. The real file lives at
+# cc-memory workspace registry. The real file lives at
 # ~/.claude/memory/registry.toml and is managed by `memory workspace …`.
+# A fresh install has no workspace: register one with
+#   memory workspace add <name> --match <dir> --kb <vault dir>
+# The blocks below only show the format; they are comments, so none of them is active.
 # Paths may use ~; they are expanded at load time. One block per workspace.
 
-[[workspace]]
-id = "acme"
-match = ["~/code/acme"]                        # cwd prefixes; longest match wins
-kb = "~/Documents/Acme Vault"                  # this workspace's KB (its own vault)
-worklogs = "~/Documents/Acme Vault/_Worklogs"  # short-term, inside the vault
-exclude = ["_Worklogs", "Archive"]
-index_db = "~/.claude/memory/acme/index.db"    # derived index, OUTSIDE the vault
+# [[workspace]]
+# id = "acme"
+# match = ["~/code/acme"]                        # cwd prefixes; longest match wins
+# kb = "~/Documents/Acme Vault"                  # this workspace's KB (its own vault)
+# worklogs = "~/Documents/Acme Vault/_Worklogs"  # short-term, inside the vault
+# exclude = ["_Worklogs", "Archive"]
+# index_db = "~/.claude/memory/acme/index.db"    # derived index, OUTSIDE the vault
 
 # [[workspace]]
 # id = "homeserver"
