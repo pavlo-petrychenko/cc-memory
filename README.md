@@ -4,6 +4,60 @@ Persistent, layered, **per-workspace** memory for Claude Code and pi — plain
 markdown vaults, a derived SQLite FTS5 index, five hooks and five skills.
 Local-first: no vector DB, no cloud, no remote, no background process.
 
+## Install
+
+Requires [Bun](https://bun.com) and git. One command:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pavlo-petrychenko/cc-memory/main/install.sh | bash
+```
+
+It clones the repo to `~/.local/share/cc-memory` (override with `CC_MEMORY_DIR`) at the
+newest `v*` tag, builds the bundle, writes a `memory` shim to `~/.local/bin`, symlinks the
+skills into `~/.claude/skills` (backing up anything it replaces), registers the five hooks
+in `~/.claude/settings.json` while keeping your existing ones, and seeds
+`~/.claude/memory/registry.toml`. It asks for a first workspace; press Enter to skip.
+
+For the whole Herdr stack (cc-memory, orch, agent-plan-review, claude-config, herdr-config):
+
+```sh
+npx herdr-kit
+```
+
+Flags:
+
+| Flag | Effect |
+|---|---|
+| `--dry-run` | print every change (including the `settings.json` diff), write nothing |
+| `--yes` | no questions; use defaults and flags |
+| `--ref <tag or branch>` | what to install from a pipe (default: newest `v*` tag, else `main`) |
+| `--workspace <name> --match <dir> --kb <vault dir>` | register a first workspace without questions |
+| `--agents claude,pi` | limit which agents get wired |
+| `--uninstall` | reverse the install |
+
+Pass flags through the pipe with `bash -s -- --dry-run`. A checkout works too: `./install.sh`.
+
+Register more workspaces later (the installer seeds one example; edit or replace it):
+
+```sh
+memory workspace add acme --match ~/code/acme --kb "~/Documents/Acme Vault"
+```
+
+### Update
+
+Run the same one-liner again. It fetches, moves to the newest tag, rebuilds and re-wires in
+place. Pin a version with `bash -s -- --ref v0.2.0`.
+
+### Uninstall
+
+```sh
+bash ~/.local/share/cc-memory/install.sh --uninstall
+```
+
+This runs `memory uninstall`, which reverses exactly what `~/.claude/memory/installed.json`
+recorded. It never touches your registry or vaults; delete `~/.local/share/cc-memory`
+yourself to drop the clone.
+
 ## Why
 
 Claude Code starts every session cold. cc-memory gives it:
@@ -35,32 +89,6 @@ Two properties do most of the work:
   rebuild it any time with `memory reindex`. No embeddings: queries here hinge on
   exact tokens — function names, flags, error strings — which BM25 matches and
   embeddings blur.
-
-## Install
-
-Requires [Bun](https://bun.com). Everything else is vendored or built from source.
-
-```sh
-git clone https://github.com/pavlo-petrychenko/cc-memory ~/Documents/cc-memory
-cd ~/Documents/cc-memory && ./install.sh
-```
-
-Idempotent — re-run it after every `git pull`, since the installed shim and the
-registered hooks point at `dist/memory.js` by absolute path. It builds the bundle,
-writes a `memory` shim to `~/.local/bin`, symlinks the skills into
-`~/.claude/skills` (backing up anything it replaces), registers the five hooks in
-`~/.claude/settings.json` while preserving your existing ones, and seeds
-`~/.claude/memory/registry.toml`.
-
-`./install.sh --dry-run` prints the exact `settings.json` diff and writes nothing.
-`memory uninstall` reverses precisely what was recorded in
-`~/.claude/memory/installed.json`, and never touches your registry or vaults.
-
-Then register a workspace (the installer seeds one example — edit or replace it):
-
-```sh
-memory workspace add acme --match ~/code/acme --kb "~/Documents/Acme Vault"
-```
 
 ## Components
 
